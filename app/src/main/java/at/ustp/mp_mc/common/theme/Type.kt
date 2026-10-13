@@ -1,4 +1,4 @@
-package at.ustp.mp_mc.ui.theme
+package at.ustp.mp_mc.common.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

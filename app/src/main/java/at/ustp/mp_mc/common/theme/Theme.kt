@@ -1,6 +1,5 @@
-package at.ustp.mp_mc.ui.theme
+package at.ustp.mp_mc.common.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
