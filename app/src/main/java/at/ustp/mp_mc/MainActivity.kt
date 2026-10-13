@@ -16,10 +16,14 @@ import at.ustp.mp_mc.common.theme.MPMCSampleTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Instantiate dependencies
+        val mainVmFactory = MainViewModel.Companion.Factory()
+
         enableEdgeToEdge()
         setContent {
             MPMCSampleTheme {
-                MainScreen()
+                MainScreen(vmFactory = mainVmFactory)
             }
         }
     }
