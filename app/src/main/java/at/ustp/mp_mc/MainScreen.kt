@@ -1,5 +1,6 @@
 package at.ustp.mp_mc
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,15 +20,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun MainScreen(vmFactory: ViewModelProvider.Factory) {
     val viewModel : MainViewModel = viewModel(factory = vmFactory)
-    val dishes by viewModel.data.collectAsStateWithLifecycle()
+    val favoriteDishes by viewModel.data.collectAsStateWithLifecycle()
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        LazyColumn (modifier = Modifier.padding(innerPadding)) {
-            items(dishes.size) { i ->
-                val dish = dishes[i]
+        Column (modifier = Modifier.padding(innerPadding)){
+            // TODO: Add Tab View in which "Favorite Dishes" is a tab
+            Text("Favorite dishes")
+            LazyColumn {
+                items(favoriteDishes.size) { i ->
+                    val dish = favoriteDishes[i]
 
-                // TODO: Add a better dish composable
-                Text(dish.name)
+                    // TODO: Add a better dish composable
+                    Text(dish.name)
+                }
             }
         }
     }
