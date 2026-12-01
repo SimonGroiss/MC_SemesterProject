@@ -4,26 +4,78 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import at.ustp.mp_mc.common.theme.MPMCSampleTheme
+import at.ustp.mp_mc.mp_mc.newAppDatabase
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        val imageLoader = ImageLoader.Builder(this)
+            .components {
+                add(
+                    OkHttpNetworkFetcherFactory(
+                        OkHttpClient.Builder()
+                            .addInterceptor { chain ->
+                                val request = chain.request()
+                                    .newBuilder()
+                                    .header(
+                                        "User-Agent",
+                                        "MTGCardCollector/1.0 (Student Project)"
+                                    )
+                                    .build()
+
+                                chain.proceed(request)
+                            }
+                            .build()
+                    )
+                )
+            }
+            .build()
+
+        val client = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val request = chain.request()
+                    .newBuilder()
+                    .header(
+                        "User-Agent",
+                        "MTGCardCollector/1.0 (Student Project)"
+                    )
+                    .header(
+                        "Accept",
+                        "application/json"
+                    )
+                    .build()
+
+                chain.proceed(request)
+            }
+            .build()
+
         super.onCreate(savedInstanceState)
 
-        // Instantiate dependencies
-        val mainVmFactory = MainViewModel.Companion.Factory()
+        val undRetrofit = Retrofit.Builder()
+            .baseUrl("https://api.scryfall.com/")
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val ScryfallApi = undRetrofit.create(ScryfallApi::class.java)
 
+
+        val db = newAppDatabase(this)
+        // ((var FRepo = FavoriteRepo(db.favorites())
+        var CRepo = CardRepo(ScryfallApi)
+        var ColRepo = CollectionRepo(db.collection())
+        // Instantiate dependencies
+        val mainVmFactory = MainViewModel.Companion.Factory(CRepo,ColRepo)
         enableEdgeToEdge()
         setContent {
             MPMCSampleTheme {
-                MainScreen(vmFactory = mainVmFactory)
+                MainScreen(vmFactory = mainVmFactory, imageLoader = imageLoader)
             }
         }
     }

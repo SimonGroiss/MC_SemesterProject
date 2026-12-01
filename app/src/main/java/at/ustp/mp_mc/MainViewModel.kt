@@ -1,46 +1,77 @@
 package at.ustp.mp_mc
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+import okhttp3.Request
 
 /**
  * The view-model for the [MainScreen] composable.
  */
-class MainViewModel : ViewModel() {
+class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewModel() {
 
-    private val _dishes = MutableStateFlow(listOf<Dish>())
+    private var _collection = MutableStateFlow(listOf<CollectedCard>())
+    private var _drawCards = MutableStateFlow(listOf<Card>())
 
     /**
      * Dishes to display.
      */
-    val data: StateFlow<List<Dish>> = _dishes
+
+    val collection: StateFlow<List<CollectedCard>> = _collection
+    val drawCards: StateFlow<List<Card>> = _drawCards
+
+
+
 
     init {
-        _dishes.value = listOf(
-            Dish(
-                name = "Curry",
-                tags = listOf(DietTag.VEGAN),
-                glutenHint = "No gluten"
-            ),
-            Dish(
-                name = "Beef Soup",
-                tags = listOf(DietTag.BEEF),
-                glutenHint = "A lot of gluten"
-            )
-        )
+        viewModelScope.launch {
+            //ColRepo.insertDefaults()
+            _collection.value = ColRepo.getCollection()
+        }
+
+
     }
+    fun drawCards(set:String){
+        viewModelScope.launch {
+            try {
+                val rCards = CRepo.getRandomCards(5,set)
+                Log.d("TEST", "Cards: $rCards")
+
+                if (rCards != null) {
+                    _drawCards.value = rCards
+                }
+            } catch (e: Exception) {
+                Log.e("TEST", "Error", e)
+            }
+        }
+    }
+    fun addCardToCollection(c: Card) {
+        viewModelScope.launch{_collection.value = ColRepo.addCard(c)}
+    }
+    fun deleteCardFromCollection(id: Int) {
+        //yo bigman mach diese löschung bomboclat
+        //ruf eine funktion aus dem Repo auf die die lsite manipuliert
+        //die liste hier muss neu geladen werden
+        viewModelScope.launch{_collection.value = ColRepo.deleteCardFromCollection(id)}
+    }
+
 
     companion object {
         /**
          * Factory for the [MainViewModel].
          */
-        class Factory : ViewModelProvider.Factory {
+        class Factory(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MainViewModel() as T
+                return MainViewModel(CRepo, ColRepo) as T
             }
         }
+
     }
-}
+    }

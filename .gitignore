@@ -13,3 +13,16 @@
 .externalNativeBuild
 .cxx
 local.properties
+.gradle/
+build/
+*/build/
+
+gradle/wrapper/dists/
+gradle/caches/
+gradle/jdks/
+gradle/.tmp/
+gradle/android/
+gradle/daemon/
+gradle/kotlin-profile/
+gradle/native/
+.idea/
