@@ -1,5 +1,5 @@
 package at.ustp.mp_mc
-
+"bomboclaaaat"
 data class Card(
     val name: String,
     val mana_cost : String?,
