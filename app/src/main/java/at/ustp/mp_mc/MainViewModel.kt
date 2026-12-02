@@ -10,14 +10,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import kotlin.math.log
 
 /**
  * The view-model for the [MainScreen] composable.
  */
-class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewModel() {
+class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo: SetRepo) : ViewModel() {
 
     private var _collection = MutableStateFlow(listOf<CollectedCard>())
     private var _drawCards = MutableStateFlow(listOf<Card>())
+
+    private var _allSets = MutableStateFlow(listOf<Set>())
+
 
     /**
      * Dishes to display.
@@ -26,6 +30,8 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewMode
     val collection: StateFlow<List<CollectedCard>> = _collection
     val drawCards: StateFlow<List<Card>> = _drawCards
 
+    val allSets: StateFlow<List<Set>> = _allSets
+
 
 
 
@@ -33,6 +39,7 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewMode
         viewModelScope.launch {
             //ColRepo.insertDefaults()
             _collection.value = ColRepo.getCollection()
+            _allSets.value = SRepo.getAllSets()
         }
 
 
@@ -66,10 +73,10 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewMode
         /**
          * Factory for the [MainViewModel].
          */
-        class Factory(val CRepo: CardRepo, val ColRepo: CollectionRepo) : ViewModelProvider.Factory {
+        class Factory(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo: SetRepo) : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MainViewModel(CRepo, ColRepo) as T
+                return MainViewModel(CRepo, ColRepo, SRepo) as T
             }
         }
 

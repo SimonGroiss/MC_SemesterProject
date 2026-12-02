@@ -9,6 +9,7 @@ import at.ustp.mp_mc.mp_mc.newAppDatabase
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.svg.SvgDecoder
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
                             .build()
                     )
                 )
+                add(SvgDecoder.Factory())
             }
             .build()
 
@@ -70,8 +72,9 @@ class MainActivity : ComponentActivity() {
         // ((var FRepo = FavoriteRepo(db.favorites())
         var CRepo = CardRepo(ScryfallApi)
         var ColRepo = CollectionRepo(db.collection())
+        var SRepo = SetRepo(ScryfallApi)
         // Instantiate dependencies
-        val mainVmFactory = MainViewModel.Companion.Factory(CRepo,ColRepo)
+        val mainVmFactory = MainViewModel.Companion.Factory(CRepo,ColRepo,SRepo)
         enableEdgeToEdge()
         setContent {
             MPMCSampleTheme {

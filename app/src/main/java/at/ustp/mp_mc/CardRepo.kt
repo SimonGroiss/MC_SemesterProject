@@ -34,7 +34,7 @@ class CardRepo(val api: ScryfallApi) {
             if (!response.isSuccessful) {
                 return null
             }
-
+            
             val dto = response.body() ?: return null
 
             cards.add(fromDto(dto))

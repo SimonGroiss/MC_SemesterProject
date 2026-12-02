@@ -16,12 +16,21 @@ data class CardDto(
     val power: String?,
     val image_uris: ImageUrisDto?
 )
+data class SetDto(
+    val id : String,
+    val name : String,
+    val code : String,
+    val icon_svg_uri : String,
+    val search_uri : String,
+    val set_type : String,
+    val card_count : Int
+)
 data class ImageUrisDto(
     val normal: String?
 )
 
-data class DrawnCardsDto(
-    val cards: List<CardDto>?
+data class SetsResponse(
+    val data: List<SetDto>
 )
 
 
@@ -41,4 +50,7 @@ interface ScryfallApi {
     suspend fun getRandomCard(
         @Query("q") query: String
     ): Response<CardDto>
+
+    @GET("sets")
+    suspend fun getAllSets(): Response<SetsResponse>
 }
