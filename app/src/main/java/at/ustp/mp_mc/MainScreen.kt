@@ -34,15 +34,27 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.AirplaneTicket
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AirplaneTicket
+import androidx.compose.material.icons.filled.CardGiftcard
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.rememberBottomAppBarState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import androidx.room3.util.TableInfo
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
@@ -57,6 +69,11 @@ import kotlin.math.log
  * Root composable for the main screen.
  * Should be wrapped with a theme.
  */
+enum class Screens {
+    Home,
+    Collection,
+    Packs
+}
 @Composable
 fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
     val viewModel: MainViewModel = viewModel(factory = vmFactory)
@@ -67,35 +84,46 @@ fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
 
 
     var selectedTab by remember { mutableIntStateOf(0) }
+    val navController = rememberNavController()
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        Column(modifier = Modifier.padding(innerPadding)) {
-            SecondaryTabRow(selectedTabIndex = selectedTab) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { selectedTab = 0 },
-                        text = { Text("My collection") }
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = { selectedTab = 1 },
-                        text = { Text("Draw a card") }
-                    )
-            }
-
-            when (selectedTab) {
-                0 -> Column {
-                        CollectionTab(collection, imageLoader, viewModel)
-                }
-                1 -> Column {
-
-                        Text(sets.size.toString())
-                        CardDrawTab(sets, imageLoader, viewModel)
-
-
-                }
-            }
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            BottomNavBar(navController)
         }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = "Collection",
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(Screens.Collection.name) { CollectionTab(collection,imageLoader, viewModel) }
+            composable(Screens.Home.name) { HomeTab() }
+            composable(Screens.Packs.name) { CardDrawTab(sets, imageLoader, viewModel) }
+        }
+    }
+}
+@Composable
+fun BottomNavBar(navController : androidx.navigation.NavController) {
+    NavigationBar {
+        NavigationBarItem(
+            selected = false,
+            onClick = { navController.navigate(Screens.Collection.name)},
+            icon = { Icon(imageVector = Icons.Filled.Inventory2, contentDescription = "Home") },
+            label = { Text("Collection") }
+        )
+        NavigationBarItem(
+            selected = true,
+            onClick = { navController.navigate(Screens.Home.name)},
+            icon = { Icon(imageVector = Icons.Filled.Home, contentDescription = "Home") },
+            label = { Text("Home") }
+        )
+        NavigationBarItem(
+            selected = false,
+            onClick = { navController.navigate(Screens.Packs.name)},
+            icon = { Icon(imageVector = Icons.Filled.CardGiftcard, contentDescription = "Overview") },
+            label = { Text("Packs") }
+        )
     }
 }
 
@@ -142,15 +170,6 @@ fun SetCard(
                     modifier = Modifier.fillMaxSize()
                 )
             }
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Button(
-                onClick = {
-                    viewModel.drawCards(set.set_code)
-                }
-            ) {
-                Text("Open Pack")
-            }
         }
     }
 }
@@ -193,6 +212,11 @@ fun CardDrawTab(
         }
 
     }
+
+}
+@Composable
+fun HomeTab(
+) {
 
 }
 @Composable

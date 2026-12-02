@@ -35,7 +35,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.navigation.compose)
     val room_version = "3.0.3"
+    val nav_version = "2.0.2"
+    implementation("androidx.navigation:navigation-compose:$nav_version")
     implementation("io.coil-kt.coil3:coil-compose:3.3.0")
     implementation("io.coil-kt.coil3:coil-svg:3.3.0")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
