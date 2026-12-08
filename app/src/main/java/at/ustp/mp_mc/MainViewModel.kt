@@ -1,6 +1,7 @@
 package at.ustp.mp_mc
 
 import android.util.Log
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -22,6 +23,7 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo:
 
     private var _allSets = MutableStateFlow(listOf<Set>())
 
+    private var _selectedSet = MutableStateFlow<Set?>(null)
 
     /**
      * Dishes to display.
@@ -31,9 +33,11 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo:
     val drawCards: StateFlow<List<Card>> = _drawCards
 
     val allSets: StateFlow<List<Set>> = _allSets
+    val selectedSet: StateFlow<Set?> = _selectedSet
 
-
-
+    fun setSelectedSet(set: Set) {
+        _selectedSet.value = set
+    }
 
     init {
         viewModelScope.launch {
