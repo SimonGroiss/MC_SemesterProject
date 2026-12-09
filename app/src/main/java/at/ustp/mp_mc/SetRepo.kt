@@ -1,8 +1,12 @@
 package at.ustp.mp_mc
 
+import android.util.Log
 import kotlin.String
 
-
+enum class allowedSetTypes {
+    core,
+    expansion
+}
 class SetRepo(val api: ScryfallApi) {
 
 
@@ -24,8 +28,15 @@ class SetRepo(val api: ScryfallApi) {
             val body = response.body() ?: return emptyList()
 
             body.data.forEach { setDto ->
-                allSets.add(fromDto(setDto))
+                if(setDto.set_type in allowedSetTypes.values().map { it.toString() }){
+                    allSets.add(fromDto(setDto))
+                }
+
+
             }
+
+
+            Log.d("Scryfall", allSets.toString())
             return allSets
         }
 

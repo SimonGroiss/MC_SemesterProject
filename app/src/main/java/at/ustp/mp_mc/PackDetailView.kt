@@ -15,10 +15,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,8 +36,11 @@ import androidx.compose.ui.graphics.Color.Companion.Blue
 import androidx.compose.ui.graphics.Color.Companion.Green
 import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import at.ustp.mp_mc.CardCard
+import at.ustp.mp_mc.Card
 import at.ustp.mp_mc.Screens
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
@@ -40,6 +50,7 @@ import coil3.compose.AsyncImage
 @Composable
 fun PackDetail(
     set: Set,
+    setCards: List<Card>,
     viewModel: MainViewModel,
     imageLoader: ImageLoader,
     navController: NavHostController,
@@ -47,77 +58,98 @@ fun PackDetail(
 
 
 ) {
-        Column(modifier = Modifier.fillMaxSize()){
-            Row(
-                Modifier.weight(2f).background(Red).fillMaxSize()
-            ){
-                Button(
-                    onClick = {
-                        navController.popBackStack()
-                    }
-                ) {
-                    Text("<-")
-                }
-            }
-            Row(
-                Modifier.weight(3f).background(Blue).fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ){
-                Text(
-                    text = set.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.White
-                )
-            }
-            Row(
-                Modifier.weight(20f).background(White).fillMaxWidth()
-            ){
-                Column(Modifier.weight(1f).background(Green).fillMaxHeight()){}
-                Column(Modifier.weight(8f).background(Red).fillMaxHeight())
-                {
-                    AsyncImage(
-                        model = set.icon_uri,
-                        imageLoader = imageLoader,
-                        contentDescription = set.name,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-                Column(Modifier.weight(1f).background(Green).fillMaxHeight()){}
+    LazyColumn(
+        modifier = Modifier.fillMaxSize()
+    ) {
 
-            }
-            Row(
-                Modifier.weight(5f).background(Blue).fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ){
-                Button(onClick = {
-                    viewModel.drawCards(set.set_code)
-                    navController.navigate(Screens.DrawnCards.name)
-                }) {
-                    Text("Draw Now", Modifier)
-
-                }
+        item {
+            Button(
+                onClick = { navController.popBackStack() }
+            ) {
+                Text("<-")
             }
         }
-        /*Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+
+        item {
             Text(
                 text = set.name,
                 style = MaterialTheme.typography.titleLarge,
-                maxLines = 3,
-                minLines = 3
+                modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                textAlign = TextAlign.Center
             )
-            Button(onClick = {
-                viewModel.drawCards(set.set_code)
-                navController.navigate(Screens.DrawnCards.name)
-            }) {
-                Text("Draw Cards")
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
+        item {
+            AsyncImage(
+                model = set.icon_uri,
+                imageLoader = imageLoader,
+                contentDescription = set.name,
+                modifier = Modifier
+                    .fillMaxSize()
+            )
+        }
+
+        item {
+            Button(
+                onClick = {
+                    viewModel.drawCards(set.set_code)
+                    navController.navigate(Screens.DrawnCards.name)
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF000000)
+                ),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Text(
+                    "OPEN BOOSTER",
+                    style = MaterialTheme.typography.headlineSmall
+                )
             }
+        }
+        item{
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowDownward,
+                    contentDescription = null,
+                    modifier = Modifier.size(48.dp)
+                )
+            }
+        }
 
-        }*/
+        item {
+            Text(
+                set.card_count.toString() + " Possible Cards",
+                modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
+        }
+
+        item {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                modifier = Modifier.height(1200.dp)
+            ) {
+                items(setCards.size) {
+
+                    CardCard(
+                        setCards[it],
+                        false,
+                        imageLoader,
+                        onCollectionToggled = {
+                            viewModel.deleteCardFromCollection(1)
+                        }
+                    )
+                }
+            }
+        }
+    }
+
 
 }
 

@@ -42,14 +42,23 @@ class CardRepo(val api: ScryfallApi) {
             return cards
 
     }
-    /*suspend fun getRandomCards(): List<Card>? {
-        val response = api.getRandomCard()
-        if (!response.isSuccessful) return null
+    suspend fun getCardsFromSet(set:String): List<Card>? {
+        Log.d("Scryfall", set)
+        val cards = mutableListOf<Card>()
+        val response = api.getCardsFromSet("set:"+set)
+        if (!response.isSuccessful) {
+            Log.d("Scryfall", "Not successfull")
+            return null
+        }
 
         val dto = response.body() ?: return null
-        Log.d("Scryfall", response.body().toString())
-        return listOf(fromDto(dto))
-    }*/
+        dto.data.forEach{
+            cardsDto -> cards.add(fromDto(cardsDto))
+        }
+        return cards
+
+    }
+
 
 
 }

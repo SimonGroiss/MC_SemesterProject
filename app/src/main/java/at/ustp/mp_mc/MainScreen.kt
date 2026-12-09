@@ -52,6 +52,7 @@ fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
     val drawcards by viewModel.drawCards.collectAsStateWithLifecycle()
     val sets by viewModel.allSets.collectAsStateWithLifecycle()
     val selectedSet by viewModel.selectedSet.collectAsStateWithLifecycle()
+    val setCards by viewModel.setCards.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(0) }
     val navController = rememberNavController()
@@ -71,7 +72,7 @@ fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
             composable(Screens.Home.name) { HomeTab() }
             composable(Screens.Packs.name) { CardDrawTab(sets,imageLoader, viewModel,navController) }
             composable(Screens.DrawnCards.name) { DrawnCardsScreen(drawcards,imageLoader, viewModel) }
-            composable(Screens.PackDetail.name) { PackDetail(selectedSet!!, viewModel,imageLoader,navController) }
+            composable(Screens.PackDetail.name) { PackDetail(selectedSet!!, setCards, viewModel,imageLoader,navController) }
         }
     }
 }
@@ -119,15 +120,6 @@ fun CardCard(
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            /*Row() {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(card.name, fontWeight = FontWeight.Bold,
-                        maxLines = 4,
-                        minLines = 4
-                    )
-
-                }
-            }*/
             Row() {
                 Column(modifier = Modifier.weight(1f)) {
                     if (isCollection) {
@@ -142,17 +134,14 @@ fun CardCard(
                             imageLoader = imageLoader,
                             contentDescription = card.name
                         )
-                        //Text(card.oracle_text)
 
                     }
-                    Button(onClick = onCollectionToggled, modifier = Modifier.fillMaxWidth()) {
-                        if (isCollection) {
-                            Text("remove")
-                        } else {
-                            Text("claim")
+                    if (isCollection) {
+                        Button(onClick = onCollectionToggled, modifier = Modifier.fillMaxWidth()) {
+                                Text("remove")
                         }
-
                     }
+
 
                 }
             }

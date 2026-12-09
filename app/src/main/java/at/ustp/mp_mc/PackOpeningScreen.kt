@@ -65,6 +65,7 @@ fun SetCard(
             .padding(8.dp),
         onClick = {
             viewModel.setSelectedSet(set)
+            viewModel.getSetCards(set.set_code)
             navController.navigate(Screens.PackDetail.name)
         }
     ) {

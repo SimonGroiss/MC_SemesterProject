@@ -20,6 +20,7 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo:
 
     private var _collection = MutableStateFlow(listOf<CollectedCard>())
     private var _drawCards = MutableStateFlow(listOf<Card>())
+    private var _setCards = MutableStateFlow(listOf<Card>())
 
     private var _allSets = MutableStateFlow(listOf<Set>())
 
@@ -31,6 +32,7 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo:
 
     val collection: StateFlow<List<CollectedCard>> = _collection
     val drawCards: StateFlow<List<Card>> = _drawCards
+    val setCards: StateFlow<List<Card>> = _setCards
 
     val allSets: StateFlow<List<Set>> = _allSets
     val selectedSet: StateFlow<Set?> = _selectedSet
@@ -49,17 +51,25 @@ class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo:
 
     }
     fun drawCards(set:String){
+        _drawCards.value = emptyList()
         viewModelScope.launch {
-            try {
-                val rCards = CRepo.getRandomCards(5,set)
-                Log.d("TEST", "Cards: $rCards")
-
+            val rCards = CRepo.getRandomCards(5,set)
+            (rCards ?: emptyList()).forEach {
+                    c -> addCardToCollection(c)
+                }
                 if (rCards != null) {
                     _drawCards.value = rCards
                 }
-            } catch (e: Exception) {
-                Log.e("TEST", "Error", e)
+        }
+    }
+    fun getSetCards(set:String){
+        _setCards.value = emptyList()
+        viewModelScope.launch {
+            val sCards = CRepo.getCardsFromSet(set)
+            if (sCards != null) {
+                _setCards.value = sCards
             }
+
         }
     }
     fun addCardToCollection(c: Card) {

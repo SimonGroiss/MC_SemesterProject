@@ -33,6 +33,10 @@ data class SetsResponse(
     val data: List<SetDto>
 )
 
+data class CardSearchResponse(
+    val data: List<CardDto>
+)
+
 
 
 
@@ -50,6 +54,11 @@ interface ScryfallApi {
     suspend fun getRandomCard(
         @Query("q") query: String
     ): Response<CardDto>
+
+    @GET("cards/search")
+    suspend fun getCardsFromSet(
+        @Query("q") query: String
+    ): Response<CardSearchResponse>
 
     @GET("sets")
     suspend fun getAllSets(): Response<SetsResponse>
