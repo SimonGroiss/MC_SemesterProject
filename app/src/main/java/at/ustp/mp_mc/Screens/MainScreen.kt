@@ -79,7 +79,7 @@ fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
                     viewModel
                 )
             }
-            composable(Screens.Home.name) { HomeTab() }
+            composable(Screens.Home.name) { HomeTab(viewModel, navController, imageLoader) }
             composable(Screens.Packs.name) {
                 CardDrawTab(
                     sets,
@@ -125,13 +125,6 @@ fun BottomNavBar(navController : NavController) {
             label = { Text("Packs") }
         )
     }
-}
-
-
-@Composable
-fun HomeTab(
-) {
-    Text("This is my Main Page")
 }
 
 
