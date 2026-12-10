@@ -1,7 +1,9 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Repos
 
-import kotlin.String
-import kotlin.text.insert
+import at.ustp.mp_mc.CollectedCardEntity
+import at.ustp.mp_mc.CollectionDao
+import at.ustp.mp_mc.Entities.Card
+import at.ustp.mp_mc.Entities.CollectedCard
 
 class CollectionRepo(var dao: CollectionDao) {
 
@@ -56,8 +58,10 @@ class CollectionRepo(var dao: CollectionDao) {
     }
 
     suspend fun addCard(c: Card): List<CollectedCard> {
-        dao.insert(toEntity(CollectedCard(
-            id = 0, c)
+        dao.insert(toEntity(
+            CollectedCard(
+                id = 0, c
+            )
         ))
         return dao.getAll().map{fromEntity(it)}
     }
@@ -66,4 +70,3 @@ class CollectionRepo(var dao: CollectionDao) {
         return dao.getAll().map{fromEntity(it)}
     }
 }
-

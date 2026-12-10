@@ -1,20 +1,20 @@
 package at.ustp.mp_mc
 
-import android.util.Log
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Dispatchers
+import at.ustp.mp_mc.Entities.Card
+import at.ustp.mp_mc.Entities.CollectedCard
+import at.ustp.mp_mc.Entities.Set
+import at.ustp.mp_mc.Repos.CardRepo
+import at.ustp.mp_mc.Repos.CollectionRepo
+import at.ustp.mp_mc.Repos.SetRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import kotlin.math.log
 
 /**
- * The view-model for the [MainScreen] composable.
+ * The view-model for the [at.ustp.mp_mc.Screens.MainScreen] composable.
  */
 class MainViewModel(val CRepo: CardRepo, val ColRepo: CollectionRepo, val SRepo: SetRepo) : ViewModel() {
 

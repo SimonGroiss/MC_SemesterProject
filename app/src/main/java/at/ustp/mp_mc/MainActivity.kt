@@ -4,10 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import at.ustp.mp_mc.Repos.CardRepo
+import at.ustp.mp_mc.Repos.CollectionRepo
+import at.ustp.mp_mc.Repos.SetRepo
+import at.ustp.mp_mc.Screens.MainScreen
 import at.ustp.mp_mc.common.theme.MPMCSampleTheme
 import at.ustp.mp_mc.mp_mc.newAppDatabase
 import coil3.ImageLoader
-import coil3.SingletonImageLoader
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.svg.SvgDecoder
 import okhttp3.OkHttpClient

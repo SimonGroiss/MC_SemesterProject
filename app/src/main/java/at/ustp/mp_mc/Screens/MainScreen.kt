@@ -1,4 +1,4 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,9 +26,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import at.ustp.mp_mc.Entities.Card
+import at.ustp.mp_mc.MainViewModel
 import at.ustp.mp_mcpackage.PackDetail
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
@@ -65,34 +69,57 @@ fun MainScreen(vmFactory: ViewModelProvider.Factory, imageLoader: ImageLoader) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "Collection",
+            startDestination = Screens.Home.name,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screens.Collection.name) { CollectionTab(collection,imageLoader, viewModel) }
+            composable(Screens.Collection.name) {
+                CollectionTab(
+                    collection,
+                    imageLoader,
+                    viewModel
+                )
+            }
             composable(Screens.Home.name) { HomeTab() }
-            composable(Screens.Packs.name) { CardDrawTab(sets,imageLoader, viewModel,navController) }
-            composable(Screens.DrawnCards.name) { DrawnCardsScreen(drawcards,imageLoader, viewModel) }
+            composable(Screens.Packs.name) {
+                CardDrawTab(
+                    sets,
+                    imageLoader,
+                    viewModel,
+                    navController
+                )
+            }
+            composable(Screens.DrawnCards.name) {
+                DrawnCardsScreen(
+                    drawcards,
+                    imageLoader,
+                    viewModel
+                )
+            }
             composable(Screens.PackDetail.name) { PackDetail(selectedSet!!, setCards, viewModel,imageLoader,navController) }
         }
     }
 }
 @Composable
-fun BottomNavBar(navController : androidx.navigation.NavController) {
+fun BottomNavBar(navController : NavController) {
+    val currentRoute = navController
+        .currentBackStackEntryAsState().value
+        ?.destination
+        ?.route
     NavigationBar {
         NavigationBarItem(
-            selected = false,
+            selected = currentRoute == Screens.Collection.name,
             onClick = { navController.navigate(Screens.Collection.name)},
             icon = { Icon(imageVector = Icons.Filled.Inventory2, contentDescription = "Home") },
             label = { Text("Collection") }
         )
         NavigationBarItem(
-            selected = true,
+            selected = currentRoute == Screens.Home.name,
             onClick = { navController.navigate(Screens.Home.name)},
             icon = { Icon(imageVector = Icons.Filled.Home, contentDescription = "Home") },
             label = { Text("Home") }
         )
         NavigationBarItem(
-            selected = false,
+            selected = currentRoute == Screens.Packs.name,
             onClick = { navController.navigate(Screens.Packs.name)},
             icon = { Icon(imageVector = Icons.Filled.CardGiftcard, contentDescription = "Overview") },
             label = { Text("Packs") }
@@ -104,7 +131,7 @@ fun BottomNavBar(navController : androidx.navigation.NavController) {
 @Composable
 fun HomeTab(
 ) {
-
+    Text("This is my Main Page")
 }
 
 

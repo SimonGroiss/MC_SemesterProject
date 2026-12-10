@@ -1,7 +1,9 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Repos
 
 import android.util.Log
-import kotlin.String
+import at.ustp.mp_mc.Entities.Set
+import at.ustp.mp_mc.ScryfallApi
+import at.ustp.mp_mc.SetDto
 
 enum class allowedSetTypes {
     core,

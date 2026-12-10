@@ -1,4 +1,4 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Entities
 
 data class Card(
     val name: String,

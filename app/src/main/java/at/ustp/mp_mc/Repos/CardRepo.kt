@@ -1,8 +1,9 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Repos
 
 import android.util.Log
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import at.ustp.mp_mc.CardDto
+import at.ustp.mp_mc.Entities.Card
+import at.ustp.mp_mc.ScryfallApi
 
 class CardRepo(val api: ScryfallApi) {
 
@@ -34,7 +35,7 @@ class CardRepo(val api: ScryfallApi) {
             if (!response.isSuccessful) {
                 return null
             }
-            
+
             val dto = response.body() ?: return null
 
             cards.add(fromDto(dto))

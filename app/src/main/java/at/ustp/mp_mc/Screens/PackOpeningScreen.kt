@@ -1,4 +1,4 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
 import androidx.navigation.NavHostController
+import at.ustp.mp_mc.MainViewModel
+import at.ustp.mp_mc.Entities.Set
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
 

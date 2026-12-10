@@ -1,8 +1,10 @@
-package at.ustp.mp_mc
+package at.ustp.mp_mc.Screens
 
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
+import at.ustp.mp_mc.Entities.Card
+import at.ustp.mp_mc.MainViewModel
 import coil3.ImageLoader
 
 
@@ -28,7 +30,11 @@ fun DrawnCardsfromSet(
         if(drawcards.size > 0){
             items(drawcards.size) { index ->
                 val card = drawcards[index]
-                CardCard(card, false, imageLoader,onCollectionToggled = {viewModel.addCardToCollection(card) })
+                CardCard(
+                    card,
+                    false,
+                    imageLoader,
+                    onCollectionToggled = { viewModel.addCardToCollection(card) })
             }
         }
 
